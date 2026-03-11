@@ -1,0 +1,33 @@
+<sly data-sly-use.clientlib="core/wcm/components/commons/v1/templates/clientlib.html">
+    <sly data-sly-call="${clientlib.all @ categories='academy-francoise.hero-slider'}"/>
+</sly>
+
+<sly data-sly-use.slider="it.codeland.academyfrancoise.core.models.HeroSlider"/>
+
+<div data-sly-test="${slider.hasSlides}" class="af-hero-slider">
+    <div class="swiper af-hero-swiper">
+        <div class="swiper-wrapper">
+            <sly data-sly-list.slide="${slider.slides}">
+                <div class="swiper-slide af-hero-slide">
+                    <div class="af-hero-slide-bg" style="background-image: url('${slide.image @ context='uri'}')"></div>
+                    <div class="af-hero-slide-overlay"></div>
+                    <div class="af-hero-slide-content">
+                        <p data-sly-test="${slide.pretitle}" class="af-hero-pretitle">${slide.pretitle}</p>
+                        <h2 class="af-hero-title">${slide.title}</h2>
+                        <p data-sly-test="${slide.subtitle}" class="af-hero-subtitle">${slide.subtitle}</p>
+                        <a data-sly-test="${slide.ctaText && slide.ctaLink}"
+                           href="${slide.ctaLink}.html"
+                           class="af-hero-cta">${slide.ctaText}</a>
+                    </div>
+                </div>
+            </sly>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+</div>
+
+<div data-sly-test="${!slider.hasSlides}" class="af-hero-slider-empty">
+    <p>No slides configured. Edit this component to add slides.</p>
+</div>

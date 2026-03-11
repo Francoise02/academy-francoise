@@ -1,0 +1,13 @@
+<sly data-sly-use.model="it.codeland.academyfrancoise.core.models.AcademyLearningDemo"/>
+<div class="af-learning-demo" data-sly-test="${model}">
+    <div class="af-learning-card">
+        <h3 class="af-learning-title">
+            <span class="af-label">Title:</span>
+            ${model.title}
+        </h3>
+        <p class="af-learning-description">
+            <span class="af-label">Custom Description:</span>
+            ${model.customDescription}
+        </p>
+    </div>
+</div>

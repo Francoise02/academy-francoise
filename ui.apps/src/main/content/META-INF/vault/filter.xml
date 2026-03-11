@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/apps/academy-francoise/clientlibs"/>
+    <filter root="/apps/academy-francoise/components"/>
+    <filter root="/apps/academy-francoise/templates"/>
+    <filter root="/apps/academy-francoise/i18n"/>
+</workspaceFilter>

@@ -1,0 +1,13 @@
+<div class="af-subpage-list">
+    <h2 data-sly-test="${properties.listTitle}">${properties.listTitle}</h2>
+    <p data-sly-test="${properties.listDescription}" class="af-list-description">${properties.listDescription}</p>
+    <ul class="af-page-list" data-sly-list.child="${currentPage.listChildren}">
+        <li class="af-page-list-item">
+            <a href="${child.path}.html">
+                <span class="af-page-title">${child.title}</span>
+                <span data-sly-test="${child.description}" class="af-page-desc">${child.description}</span>
+            </a>
+        </li>
+    </ul>
+    <p data-sly-test="${!currentPage.listChildren.hasNext}" class="af-empty-list">No subpages found.</p>
+</div>

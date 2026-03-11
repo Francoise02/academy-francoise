@@ -1,0 +1,67 @@
+<sly data-sly-use.model="it.codeland.academyfrancoise.core.models.CustomListModel"/>
+
+<div class="af-list ${model.isCardLayout ? 'af-list--card' : 'af-list--simple'}">
+
+    <h3 data-sly-test="${model.listTitle}" class="af-list__title">${model.listTitle}</h3>
+
+    <ul data-sly-test="${!model.isCardLayout}"
+        data-sly-list.item="${model.items}"
+        class="af-list__items">
+        <li class="af-list__item">
+            <span data-sly-test="${model.showIcon}" class="af-list__icon"></span>
+            <a data-sly-test="${model.linkItems}" href="${item.link}" class="af-list__item-link">
+                <span class="af-list__item-title">${item.title}</span>
+            </a>
+            <span data-sly-test="${!model.linkItems}" class="af-list__item-title">${item.title}</span>
+            <span data-sly-test="${model.showDescription && item.description}"
+                  class="af-list__item-desc">${item.description}</span>
+            <span data-sly-test="${item.componentProperty}" class="af-list__item-prop">
+                ${item.componentProperty}
+            </span>
+        </li>
+    </ul>
+
+    <div data-sly-test="${model.isCardLayout}"
+         data-sly-list.item="${model.items}"
+         class="af-list__grid">
+        <div class="af-list__card">
+            <div class="af-list__card-inner">
+                <span data-sly-test="${model.showIcon}" class="af-list__card-icon"></span>
+                <h4 class="af-list__card-title">
+                    <a data-sly-test="${model.linkItems}" href="${item.link}" class="af-list__card-link">${item.title}</a>
+                    <span data-sly-test="${!model.linkItems}">${item.title}</span>
+                </h4>
+                <p data-sly-test="${model.showDescription && item.description}"
+                   class="af-list__card-desc">${item.description}</p>
+                <span data-sly-test="${item.componentProperty}" class="af-list__card-prop">
+                    ${item.componentProperty}
+                </span>
+                <a data-sly-test="${model.linkItems}" href="${item.link}" class="af-list__card-cta">View page</a>
+            </div>
+        </div>
+    </div>
+
+    <nav data-sly-test="${model.showPagination}" class="af-list__pagination">
+        <a data-sly-test="${model.hasPrevious}"
+           href="${currentPage.path}.${model.previousPageNum}.html"
+           class="af-list__page-link af-list__page-prev">&laquo; Prev</a>
+        <span data-sly-test="${!model.hasPrevious}" class="af-list__page-link af-list__page-disabled">&laquo; Prev</span>
+
+        <sly data-sly-list.pageNum="${model.pageNumbers}">
+            <a data-sly-test="${pageNum != model.currentPageNum}"
+               href="${currentPage.path}.${pageNum}.html"
+               class="af-list__page-link">${pageNum}</a>
+            <span data-sly-test="${pageNum == model.currentPageNum}"
+                  class="af-list__page-link af-list__page-active">${pageNum}</span>
+        </sly>
+
+        <a data-sly-test="${model.hasNext}"
+           href="${currentPage.path}.${model.nextPageNum}.html"
+           class="af-list__page-link af-list__page-next">Next &raquo;</a>
+        <span data-sly-test="${!model.hasNext}" class="af-list__page-link af-list__page-disabled">Next &raquo;</span>
+    </nav>
+</div>
+
+<div data-sly-test="${!model.hasItems}" class="af-list__empty">
+    <p>No items found. Edit this component to configure the list.</p>
+</div>

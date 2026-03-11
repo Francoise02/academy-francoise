@@ -1,0 +1,7 @@
+{
+    "scripts": [
+        "create path (sling:OrderedFolder) /content/dam/academy-francoise",
+        "create path (nt:unstructured) /content/dam/academy-francoise/jcr:content",
+        "set properties on /content/dam/academy-francoise/jcr:content\n  set cq:conf{String} to /conf/academy-francoise\n  set jcr:title{String} to \"Academy Francoise\"\nend"
+    ]
+}

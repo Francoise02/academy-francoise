@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>${currentPage.title || 'Academy Francoise'}</title>
+    <sly data-sly-use.clientlib="core/wcm/components/commons/v1/templates/clientlib.html"/>
+    <sly data-sly-call="${clientlib.all @ categories=['academy-francoise.extlibs', 'academy-francoise.base']}"/>
+</head>
+<body>
+    <div class="af-page">
+        <header class="af-header">
+            <div class="af-container">
+                <h1 class="af-site-title">
+                    <a href="/content/academy-francoise.html">Academy Francoise</a>
+                </h1>
+                <nav class="af-nav">
+                    <a href="/content/academy-francoise.html">Home</a>
+                    <a href="/content/academy-francoise/courses.html">Courses</a>
+                    <a href="/content/academy-francoise/academy.html">Academy</a>
+                    <a href="/content/academy-francoise/real.html">Real</a>
+                    <a href="/content/academy-francoise/test.html">Test</a>
+                    <a href="/content/academy-francoise/hello-world-test-page.html">Hello World</a>
+                </nav>
+                <button class="af-nav-toggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </header>
+
+        <main class="af-main">
+            <div class="af-container">
+                <sly data-sly-use.demo="it.codeland.academyfrancoise.core.models.AcademyLearningDemo"/>
+                <div data-sly-test="${demo}" class="af-learning-demo">
+                    <div class="af-learning-card">
+                        <h3 class="af-learning-title">
+                            <span class="af-label">Title:</span> ${demo.title}
+                        </h3>
+                        <p class="af-learning-description">
+                            <span class="af-label">Custom Description:</span> ${demo.customDescription}
+                        </p>
+                    </div>
+                </div>
+                <div class="af-content-wrapper">
+                    <section class="af-content">
+                        <h2>${currentPage.title}</h2>
+                        <p data-sly-test="${currentPage.description}">${currentPage.description}</p>
+                        <div data-sly-resource="${'par' @ resourceType='wcm/foundation/components/parsys'}"></div>
+                    </section>
+                    <aside class="af-sidebar">
+                        <div data-sly-resource="${'sidebar' @ resourceType='wcm/foundation/components/parsys'}"></div>
+                    </aside>
+                </div>
+            </div>
+        </main>
+
+        <footer class="af-footer">
+            <div class="af-container">
+                <div class="af-footer-grid">
+                    <div class="af-footer-brand">
+                        <h3>Academy Francoise</h3>
+                        <p>A modern learning platform for Java, Spring Boot, and Adobe Experience Manager development.</p>
+                    </div>
+                    <div class="af-footer-links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="/content/academy-francoise.html">Home</a></li>
+                            <li><a href="/content/academy-francoise/courses.html">Courses</a></li>
+                            <li><a href="/content/academy-francoise/academy.html">Academy</a></li>
+                        </ul>
+                    </div>
+                    <div class="af-footer-links">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="/content/academy-francoise/test.html">Test Page</a></li>
+                            <li><a href="/content/academy-francoise/real.html">Real Page</a></li>
+                            <li><a href="http://localhost:4502/crx/de/index.jsp">CRXDE Lite</a></li>
+                        </ul>
+                    </div>
+                    <div class="af-footer-contact">
+                        <h4>Contact</h4>
+                        <p>Built with AEM &amp; Sling Models</p>
+                        <p>Package: <code>it.codeland.academyfrancoise</code></p>
+                    </div>
+                </div>
+                <div class="af-footer-bottom">
+                    <p>&copy; 2026 Academy Francoise. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

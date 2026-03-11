@@ -1,0 +1,18 @@
+<div class="af-cards-container">
+    <h2>${properties.heading || 'Quick Navigation'}</h2>
+    <div class="af-cards-grid" data-sly-list.child="${currentPage.listChildren}">
+        <div class="af-card">
+            <h3>${child.title}</h3>
+            <p data-sly-test="${child.description}">${child.description}</p>
+            <p data-sly-test="${!child.description}" class="text-muted">No description available</p>
+            <div class="af-card-actions">
+                <a href="${child.path}.html" class="af-btn af-btn-primary">Open</a>
+                <button class="af-btn af-btn-outline" data-toggle-details="detail-${childList.index}">Details</button>
+            </div>
+            <div class="af-detail-panel" id="detail-${childList.index}">
+                <small>Path: ${child.path}<br/>
+                Template: ${child.properties['cq:template'] || 'N/A'}</small>
+            </div>
+        </div>
+    </div>
+</div>
